@@ -15,6 +15,7 @@ return [
         'cv' => ['CV José Ángel Colmena · Full Stack Developer Girona', 'Currículum de José Ángel Colmena Tomás, desarrollador full stack en Girona: experiencia en desarrollo web, Laravel, .NET, Angular, e-commerce y ERP.'],
         'portrait_alt' => 'Retrato de %s, desarrollador web full stack en Girona',
         'projects_alt' => [
+            'MS' => 'Página de Moradell Studio con su colección de moda y categorías de tienda online',
             'MB' => 'Web del proyecto logístico MEIBIT, con control de muelles y análisis de operaciones',
             'JF' => 'Página de Jacoto Fotografía con portfolio fotográfico y diseño responsive',
             'SN' => 'Página de la tienda online SticNow, proyecto de desarrollo e-commerce',
@@ -35,6 +36,7 @@ return [
         'cv' => ['José Ángel Colmena CV · Full Stack Developer Girona', 'José Ángel Colmena Tomás’s CV: full stack developer in Girona with experience in web development, Laravel, .NET, Angular, e-commerce and ERP systems.'],
         'portrait_alt' => 'Portrait of %s, full stack web developer in Girona',
         'projects_alt' => [
+            'MS' => 'Moradell Studio homepage featuring fashion collections and online store categories',
             'MB' => 'MEIBIT logistics project website featuring loading dock control and operations analytics',
             'JF' => 'Jacoto Photography website with a photographic portfolio and responsive design',
             'SN' => 'SticNow online store homepage, an e-commerce development project',

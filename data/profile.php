@@ -219,6 +219,16 @@ return [
     ],
     'projects' => [
         [
+            'name' => 'Moradell Studio',
+            'type' => ['es' => 'E-commerce / Retail', 'en' => 'E-commerce / Retail'],
+            'logo' => 'MS',
+            'description' => [
+                'es' => 'Tienda online de moda con colecciones, catálogo de prendas y una experiencia de compra cuidada.',
+                'en' => 'Fashion online store with collections, a clothing catalogue and a carefully crafted shopping experience.',
+            ],
+            'url' => 'https://www.moradellstudio.com/',
+        ],
+        [
             'name' => 'JACOTO Fotografía',
             'type' => ['es' => 'Proyecto propio', 'en' => 'Personal project'],
             'logo' => 'JF',
