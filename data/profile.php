@@ -219,6 +219,16 @@ return [
     ],
     'projects' => [
         [
+            'name' => 'Vistazo',
+            'type' => ['es' => 'Proyecto propio · Finanzas personales', 'en' => 'Personal project · Personal finance'],
+            'logo' => 'VZ',
+            'description' => [
+                'es' => 'Calcula tu sueldo neto, descubre en qué gastas más y sigue tus metas de ahorro desde un solo panel.',
+                'en' => 'Calculate your take-home pay, see where your money goes and track your savings goals in one dashboard.',
+            ],
+            'url' => 'https://vistazo.lawebdejacoto.com/',
+        ],
+        [
             'name' => 'Moradell Studio',
             'type' => ['es' => 'E-commerce / Retail', 'en' => 'E-commerce / Retail'],
             'logo' => 'MS',

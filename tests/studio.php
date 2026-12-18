@@ -31,7 +31,8 @@ studio_migrate($pdo);
 $original = app_portfolio_profile_from_db($pdo);
 verify($original['experience'][0]['company'] === 'Fustes Esteba', 'Current role must be seeded.');
 verify(app_experience_duration('2026-09-14', '2026-10-20', 'es') === '2 meses', 'Current role duration.');
-verify(!in_array('Paso Seguro', array_column($original['projects'], 'name'), true), 'Retired project must not be seeded.');
+verify(in_array('Paso Seguro', array_column($original['projects'], 'name'), true), 'The restored Paso Seguro showcase must be seeded.');
+verify($original['projects'][0]['url'] === 'https://vistazo.lawebdejacoto.com/', 'Vistazo must lead the gallery.');
 
 // Each profile block updates only its own fields.
 $bio = payload($pdo, 'intro', 'main', ['bio_es' => 'Integraciones SAP y ABAP.', 'bio_en' => '']);

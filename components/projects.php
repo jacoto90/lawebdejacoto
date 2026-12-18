@@ -5,6 +5,7 @@ $projectSplit = (int) ceil(count($projectItems) / 2);
 $projectLanes = [array_slice($projectItems, 0, $projectSplit, true), array_slice($projectItems, $projectSplit, null, true)];
 $projectTones = ['apricot', 'leaf', 'sky', 'lavender', 'coral', 'orange'];
 $projectVisuals = [
+    'VZ' => ['class' => 'vistazo', 'image' => 'assets/images/vistazo.webp', 'label' => 'FINTECH / LARAVEL / TWIG', 'tone' => 'lavender'],
     'MS' => ['class' => 'moradell', 'image' => 'assets/images/moradell-studio.webp', 'label' => 'E-COMMERCE / RETAIL', 'tone' => 'apricot'],
     'MB' => ['class' => 'logistics', 'image' => 'assets/images/logistics.webp', 'label' => 'SYSTEMS / .NET / ANGULAR', 'tone' => 'sky'],
     'JF' => ['class' => 'photography', 'image' => 'assets/images/photography.webp', 'label' => 'PHOTOGRAPHY / DIGITAL EXPERIENCE', 'tone' => 'apricot'],
