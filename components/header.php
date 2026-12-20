@@ -3,6 +3,7 @@
     <div class="container nav-wrap">
         <a class="brand" href="<?= htmlspecialchars($urlFor('home')) ?>" data-section="top" aria-label="Jacoto · <?= htmlspecialchars($editorial['back_top']) ?>">jacoto<span class="brand-dot" aria-hidden="true">✳</span></a>
         <nav class="main-nav" id="mainNav" aria-label="<?= htmlspecialchars($editorial['navigation']) ?>">
+            <a class="ai-nav" href="<?= htmlspecialchars($urlFor('ai')) ?>" <?= $currentRouteKey === 'ai' ? 'aria-current="page"' : '' ?>><?= $lang === 'es' ? 'IA en producción' : 'AI in production' ?> ↗</a>
             <?php foreach (['projects', 'about', 'experience', 'services', 'hobby', 'contact'] as $navKey): ?>
                 <a href="<?= htmlspecialchars($urlFor($navKey)) ?>" data-section="<?= htmlspecialchars($navKey) ?>" <?= $navKey === $currentRouteKey ? 'aria-current="location"' : '' ?>>
                     <?= htmlspecialchars($t['nav_' . $navKey]) ?><?php if ($navKey === 'projects'): ?><sup><?= count($profile['projects']) ?></sup><?php endif; ?><?php if ($navKey === 'contact'): ?><span aria-hidden="true"> ↗</span><?php endif; ?>

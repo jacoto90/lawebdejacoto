@@ -5,6 +5,64 @@
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const replay = hero.querySelector('.hero-replay');
     const portrait = hero.querySelector('.hero-portrait');
+    const controls = portrait.querySelector('.slide-controls');
+    if (controls) {
+        const slides = portrait.querySelectorAll('.showcase-slide');
+        const reel = portrait.querySelector('.reel');
+        const buttons = controls.querySelectorAll('.reel-step');
+        const toggle = controls.querySelector('.reel-toggle');
+        const hover = window.matchMedia('(hover: hover)');
+        let current = 0;
+        let paused = reduced.matches;
+        let visible = true;
+        let timer;
+        function schedule() {
+            clearTimeout(timer);
+            const manual = paused || reel.matches(':focus-within');
+            reel.classList.toggle('is-paused', manual);
+            toggle.textContent = paused ? '▶' : 'Ⅱ';
+            toggle.setAttribute('aria-label', paused ? toggle.dataset.play : toggle.dataset.pause);
+            reel.setAttribute('aria-live', manual ? 'polite' : 'off');
+            if (!manual && visible && !document.hidden && !(hover.matches && reel.matches(':hover'))) {
+                timer = setTimeout(() => show((current + 1) % slides.length), 4600);
+            }
+        }
+        function show(index) {
+            slides.forEach((slide, i) => {
+                const leaving = !reduced.matches && current !== index && i === current;
+                slide.classList.toggle('leaving', leaving);
+                slide.hidden = i !== index && !leaving;
+                slide.inert = i !== index;
+                buttons[i].setAttribute('aria-pressed', String(i === index));
+            });
+            current = index;
+            schedule();
+        }
+        reel.addEventListener('animationend', event => {
+            if (event.animationName === 'reel-exit' && event.target.classList.contains('leaving')) {
+                event.target.hidden = true;
+            }
+        });
+        buttons.forEach((button, index) => button.addEventListener('click', () => {
+            paused = true;
+            show(index);
+        }));
+        toggle.addEventListener('click', () => { paused = !paused; schedule(); });
+        reel.addEventListener('mouseenter', schedule);
+        reel.addEventListener('mouseleave', schedule);
+        reel.addEventListener('focusin', schedule);
+        reel.addEventListener('focusout', () => queueMicrotask(schedule));
+        document.addEventListener('visibilitychange', schedule);
+        reduced.addEventListener('change', () => { paused = reduced.matches; show(current); });
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(([entry]) => {
+                visible = entry.isIntersecting;
+                schedule();
+            }, { threshold: .25 }).observe(reel);
+        }
+        controls.hidden = false;
+        schedule();
+    }
     let entranceTimer;
     let photoTimer;
     let photoObserver;

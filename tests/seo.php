@@ -11,7 +11,7 @@ function check_seo(bool $condition, string $message): void
 
 $root = dirname(__DIR__);
 $profile = require $root . '/data/profile.php';
-$keys = ['home', 'about', 'experience', 'services', 'projects', 'hobby', 'contact', 'logistics', 'paso-seguro', 'cv'];
+$keys = ['home', 'ai', 'about', 'experience', 'services', 'projects', 'hobby', 'contact', 'logistics', 'paso-seguro', 'cv'];
 $titles = [];
 foreach (['es', 'en'] as $lang) foreach ($keys as $key) {
     $seo = app_seo_page($key, $lang, in_array($key, ['logistics', 'paso-seguro'], true) ? [] : $profile);
@@ -33,6 +33,15 @@ foreach (['es', 'en'] as $lang) foreach ($keys as $key) {
     $json = json_decode($xpath->query('//script[@type="application/ld+json"]')->item(0)->textContent, true, 512, JSON_THROW_ON_ERROR);
     $ids = array_column($json['@graph'], '@id');
     check_seo(count($ids) === count(array_unique($ids)), 'Duplicate entity IDs');
+    if (in_array($key, ['home', 'ai'], true)) {
+        $services = array_filter($json['@graph'], static fn($node) => $node['@type'] === 'Service');
+        check_seo(count($services) === ($key === 'ai' ? 1 : count($profile['services'])), 'Service count mismatch');
+        foreach ($services as $service) {
+            check_seo(($service['areaServed']['identifier'] ?? '') === 'ES-GI', 'Missing Girona province');
+        }
+        check_seo(str_contains($seo['title'], 'Girona'), 'Missing local title');
+        if ($key === 'ai') check_seo(in_array($seo['canonical'] . '#breadcrumb', $ids, true), 'Missing AI breadcrumb');
+    }
     check_seo(!str_contains($head, 'name="keywords"'), 'Do not add ignored keyword metadata');
     $size = getimagesize($root . parse_url($seo['image'], PHP_URL_PATH));
     check_seo([$size[0], $size[1]] === $seo['dimensions'], 'Social image dimensions mismatch');
@@ -50,7 +59,11 @@ check_seo(str_contains($head, 'Servicio actualizado'), 'Service schema does not 
 check_seo(app_seo_page('services', 'es', $profile)['canonical'] === 'https://lawebdejacoto.com/', 'Single-page routes must consolidate');
 
 $sitemap = simplexml_load_file($root . '/sitemap.xml');
-check_seo($sitemap !== false && count($sitemap->url) === 8, 'Sitemap must list the eight distinct language documents');
+check_seo($sitemap !== false && count($sitemap->url) === 10, 'Sitemap must list the ten distinct language documents');
+foreach (['es', 'en'] as $lang) {
+    $canonical = app_seo_page('ai', $lang, $profile)['canonical'];
+    check_seo(in_array($canonical, array_map('strval', $sitemap->xpath('//*[local-name()="loc"]')), true), 'AI page missing from sitemap');
+}
 foreach ($sitemap->url as $url) {
     $alternates = $url->children('http://www.w3.org/1999/xhtml')->link;
     check_seo(count($alternates) === 3, 'Sitemap lacks language alternates');
@@ -74,4 +87,4 @@ foreach (require $root . '/data/image-assets.php' as $old => $new) {
     }
     check_seo($found, 'No permanent redirect for ' . $old);
 }
-echo "PASS: 20 metadata variants, canonical/hreflang, JSON-LD escaping and live content, sitemap, social dimensions and 27 image redirects.\n";
+echo "PASS: 22 metadata variants, canonical/hreflang, JSON-LD escaping and live content, sitemap, social dimensions and 27 image redirects.\n";

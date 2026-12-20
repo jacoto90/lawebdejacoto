@@ -1,12 +1,4 @@
 @font-face {
-    font-family: "Vina Sans";
-    src: url("../fonts/vina-sans-latin.woff2") format("woff2");
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
     font-family: "Manrope";
     src: url("../fonts/manrope-latin.woff2") format("woff2");
     font-weight: 400 800;
@@ -24,7 +16,7 @@
     --accent: #d5f478;
     --dark: #252920;
     --gutter: clamp(20px, 4vw, 72px);
-    --display: "Vina Sans", Impact, "Arial Narrow", sans-serif;
+    --display: "Manrope", Arial, sans-serif;
     --ease: cubic-bezier(.22, 1, .36, 1);
     font-synthesis: none;
 }
@@ -112,7 +104,7 @@ main:focus { outline: none; }
 .hero-title > .hero-opening { font-size: .72em; line-height: 1.06; }
 .hero-middle { display: flex !important; align-items: center; justify-content: flex-end; gap: .12em; width: 78%; padding-block: .02em .08em; }
 .hero-middle::before { content: ""; height: 1px; background: var(--line); flex: 1; margin-right: .05em; }
-.hero-connector { font: italic 400 .36em/1.05 Georgia, "Times New Roman", serif; letter-spacing: -.055em; text-transform: none; color: #657345; white-space: nowrap; }
+.hero-connector { font: 700 .33em/1.12 var(--display); letter-spacing: -.055em; text-transform: none; color: #657345; white-space: nowrap; }
 .hero-simplicity { width: .26em; height: .26em; flex-shrink: 0; color: #657345; }
 .hero-ending > span { position: relative; display: inline-block; }
 .hero-ending-dot { color: #657345; }

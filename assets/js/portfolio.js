@@ -7,6 +7,7 @@
     const menuButton = document.getElementById('menuBtn');
     const themeButton = document.getElementById('themeToggle');
     const language = document.body.dataset.language || 'es';
+    const aiPage = document.querySelector('.ai-page');
     const routes = {
         es: { top: '/', about: '/sobre-mi', experience: '/experiencia', services: '/servicios', projects: '/proyectos', hobby: '/hobbies', contact: '/hablemos' },
         en: { top: '/en', about: '/en/about', experience: '/en/experience', services: '/en/services', projects: '/en/projects', hobby: '/en/hobbies', contact: '/en/contact' },
@@ -44,6 +45,7 @@
     });
 
     const updateRouteLinks = (id) => {
+        if (aiPage) return;
         menu?.querySelectorAll('[data-section]').forEach(link => {
             if (link.dataset.section === id) link.setAttribute('aria-current', 'location');
             else link.removeAttribute('aria-current');
@@ -75,11 +77,16 @@
         if (id === 'main') return;
         event.preventDefault();
         document.querySelectorAll('[data-specialty][open]').forEach(details => { details.open = false; });
-        if (routes[language][id]) history.pushState({ section: id }, '', routes[language][id]);
+        if (aiPage) history.pushState({ section: id }, '', `${location.pathname}#${id}`);
+        else if (routes[language][id]) history.pushState({ section: id }, '', routes[language][id]);
         goToSection(id, true, true);
     });
 
     window.addEventListener('popstate', () => {
+        if (aiPage) {
+            goToSection(location.hash.slice(1) || 'ai-start', false);
+            return;
+        }
         const id = Object.keys(routes[language]).find(key => routes[language][key] === location.pathname.replace(/\/$/, '')) || 'top';
         goToSection(id, false);
     });

@@ -13,6 +13,7 @@ function app_seo_page(string $key, string $lang, array $profile = []): array
     $copy = (require __DIR__ . '/../data/seo.php')[$lang];
     [$title, $description] = $copy[$key];
     $paths = match ($key) {
+        'ai' => ['es' => '/ia-en-produccion', 'en' => '/en/ai-in-production'],
         'logistics' => ['es' => '/proyecto-logistica/', 'en' => '/proyecto-logistica/?lang=en'],
         'paso-seguro' => ['es' => '/proyecto-paso-seguro/', 'en' => '/proyecto-paso-seguro/?lang=en'],
         'cv' => ['es' => '/cv.php', 'en' => '/cv.php?lang=en'],
@@ -44,6 +45,12 @@ function app_seo_page(string $key, string $lang, array $profile = []): array
         'primaryImageOfPage' => ['@id' => $canonical . '#primaryimage'],
     ];
     if ($profile !== []) {
+        $area = [
+            '@type' => 'AdministrativeArea',
+            'name' => $lang === 'es' ? 'Provincia de Girona' : 'Province of Girona',
+            'identifier' => 'ES-GI',
+            'containedInPlace' => ['@type' => 'Country', 'name' => $lang === 'es' ? 'España' : 'Spain'],
+        ];
         $portrait = $profile['cv_photo'] ?? 'images/perfil_joseangel_linkedin.jpg';
         if ($portrait === 'images/perfil_joseangel_linkedin.jpg') $portrait = app_image_path('assets/images/portrait.webp');
         $person = [
@@ -62,13 +69,23 @@ function app_seo_page(string $key, string $lang, array $profile = []): array
         $graph[] = $person;
         $page['mainEntity'] = ['@id' => $personId];
         // Derive services from the same records that generate the visible page.
-        if ($key !== 'cv') foreach ($profile['services'] as $index => $service) {
+        if ($key === 'ai') {
+            $page['mainEntity'] = ['@id' => $canonical . '#service'];
+            $serviceName = $lang === 'es' ? 'Automatización con IA' : 'AI automation';
+            $graph[] = [
+                '@type' => 'Service', '@id' => $canonical . '#service',
+                'name' => $serviceName, 'description' => $description, 'url' => $canonical,
+                'areaServed' => $area,
+                'provider' => ['@id' => $personId],
+            ];
+        } elseif ($key !== 'cv') foreach ($profile['services'] as $index => $service) {
+            $page['about'][] = ['@id' => $canonical . '#service-' . ($index + 1)];
             $graph[] = [
                 '@type' => 'Service', '@id' => $canonical . '#service-' . ($index + 1),
                 'name' => $service['title'][$lang] ?? $service['title']['es'],
                 'description' => $service['desc'][$lang] ?? $service['desc']['es'],
                 'provider' => ['@id' => $personId], 'url' => $canonical . '#services',
-                'areaServed' => ['@type' => 'Place', 'name' => $profile['location'][$lang] ?? $profile['location']['es']],
+                'areaServed' => $area,
             ];
         }
     } else {
@@ -80,13 +97,14 @@ function app_seo_page(string $key, string $lang, array $profile = []): array
             'author' => ['@id' => $personId], 'image' => app_seo_url($image),
         ];
     }
-    if (in_array($key, ['logistics', 'paso-seguro', 'cv'], true)) {
+    if (in_array($key, ['logistics', 'paso-seguro', 'cv', 'ai'], true)) {
         $page['breadcrumb'] = ['@id' => $canonical . '#breadcrumb'];
         $graph[] = [
             '@type' => 'BreadcrumbList', '@id' => $canonical . '#breadcrumb',
             'itemListElement' => [
                 ['@type' => 'ListItem', 'position' => 1, 'name' => 'Jacoto', 'item' => app_seo_url($lang === 'es' ? '/' : '/en')],
                 ['@type' => 'ListItem', 'position' => 2, 'name' => match ($key) {
+                    'ai' => $lang === 'es' ? 'IA en producción' : 'AI in production',
                     'logistics' => 'MEIBIT', 'paso-seguro' => 'Paso Seguro', default => 'CV',
                 }, 'item' => $canonical],
             ],

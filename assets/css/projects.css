@@ -68,7 +68,7 @@
 .invitation-top { display: flex; justify-content: space-between; font-size: 8px; z-index: 1; }
 .invitation-top > span:last-child { font-size: 20px; }
 .invitation-art { display: flex; justify-content: flex-end; align-items: center; margin-block: 25px; z-index: 1; }
-.invitation-art h3 { font: italic 400 52px/.98 Georgia, serif; letter-spacing: -.06em; text-align: right; }
+.invitation-art h3 { font: 800 44px/1.05 var(--display); letter-spacing: -.06em; text-align: right; }
 .invitation-bottom { border-top: 1px solid color-mix(in srgb, var(--tile-accent) 25%, transparent); padding-top: 20px; z-index: 1; }
 .invitation-bottom > p { font-size: 11px; margin-bottom: 8px; }
 .invitation-bottom strong { display: flex; justify-content: space-between; gap: 15px; font-size: 17px; letter-spacing: -.03em; font-weight: 600; }

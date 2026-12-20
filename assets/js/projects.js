@@ -13,7 +13,7 @@
         element, track: element.querySelector('.project-track'), original: element.querySelector('.project-set'),
         direction: index === 0 ? -1 : 1, width: 0, x: 0, nudge: 0, velocity: 0,
     }));
-    let grid = false;
+    let grid = true;
     let paused = false;
     let kinetic = false;
     let visible = false;

@@ -6,6 +6,7 @@ require __DIR__ . '/app/content.php';
 require __DIR__ . '/app/seo.php';
 
 $profile = app_public_profile(__DIR__ . '/data/profile.php');
+$projectVisuals = require __DIR__ . '/data/project-visuals.php';
 $translations = app_public_translations(__DIR__ . '/data/translations.php');
 $heroCards = [];
 try {
@@ -15,6 +16,7 @@ try {
 } catch (Throwable $e) { $heroCards = []; }
 $routeSlugs = [
     'home' => ['es' => '', 'en' => ''],
+    'ai' => ['es' => 'ia-en-produccion', 'en' => 'ai-in-production'],
     'about' => ['es' => 'sobre-mi', 'en' => 'about'],
     'experience' => ['es' => 'experiencia', 'en' => 'experience'],
     'services' => ['es' => 'servicios', 'en' => 'services'],
@@ -74,7 +76,12 @@ $urlFor = static function (string $routeKey = 'home', ?string $forceLang = null)
 };
 
 $t = $translations[$lang];
+$isAi = $currentRouteKey === 'ai';
 $seo = app_seo_page($currentRouteKey, $lang, $profile);
+// Keep the existing fallback view, but exclude unknown paths from search.
+if (count($segments) > 1 || ($slug !== '' && $currentRouteKey === 'home')) {
+    $seo['robots'] = 'noindex, follow';
+}
 $seoCopy = (require __DIR__ . '/data/seo.php')[$lang];
 $editorial = (require __DIR__ . '/data/editorial.php')[$lang];
 foreach ($editorial as $key => $value) {
@@ -104,29 +111,36 @@ $imageFor = static function (string $path): string {
     <?php require __DIR__ . '/components/seo-head.php'; ?>
     <meta name="theme-color" content="#f2f0e9">
     <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
-    <link rel="preload" href="/assets/fonts/vina-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
     <script>try{const t=localStorage.getItem('lawebdejacoto_theme');document.documentElement.dataset.theme=t==='dark'?'dark':'light'}catch(e){}</script>
     <link rel="stylesheet" href="<?= htmlspecialchars($assetVersion('assets/css/portfolio.css')) ?>">
+    <?php if (!$isAi): ?>
     <link rel="stylesheet" href="<?= htmlspecialchars($assetVersion('assets/css/projects.css')) ?>">
     <link rel="stylesheet" href="<?= htmlspecialchars($assetVersion('assets/css/hero-cinema.css')) ?>">
+    <?php endif; ?>
+    <link rel="stylesheet" href="<?= htmlspecialchars($assetVersion('assets/css/showcase.css')) ?>">
+    <link rel="stylesheet" href="<?= htmlspecialchars($assetVersion($isAi ? 'assets/css/ai.css' : 'assets/css/posters.css')) ?>">
     <noscript><style>@media(max-width:900px){.site-header{position:relative}.nav-wrap{flex-wrap:wrap}.main-nav{position:static;visibility:visible;opacity:1;pointer-events:auto;transform:none;height:auto;width:100%;order:3;padding:10px 0 20px;flex-direction:row;flex-wrap:wrap;gap:12px}.main-nav>a{font:600 12px Manrope,sans-serif;border:0}.menu-btn,.theme-toggle{display:none}}</style></noscript>
 </head>
 <body data-scroll-target="<?= htmlspecialchars($targetIds[$currentRouteKey] ?? 'top') ?>" data-language="<?= htmlspecialchars($lang) ?>">
-<a class="skip-link" href="#main"><?= htmlspecialchars($editorial['skip']) ?></a>
+<a class="skip-link" href="<?= htmlspecialchars($urlFor($currentRouteKey)) ?>#main"><?= htmlspecialchars($editorial['skip']) ?></a>
 <?php require __DIR__ . '/components/header.php'; ?>
 <main id="main" tabindex="-1">
+    <?php if ($isAi): ?>
+    <?php require __DIR__ . '/components/ai.php'; ?>
+    <?php else: ?>
     <?php require __DIR__ . '/components/hero.php'; ?>
     <?php require __DIR__ . '/components/projects.php'; ?>
     <?php require __DIR__ . '/components/about.php'; ?>
     <?php require __DIR__ . '/components/experience.php'; ?>
     <?php require __DIR__ . '/components/services.php'; ?>
     <?php require __DIR__ . '/components/hobby.php'; ?>
+    <?php endif; ?>
     <?php require __DIR__ . '/components/contact.php'; ?>
 </main>
 <?php require __DIR__ . '/components/footer.php'; ?>
-<script src="<?= htmlspecialchars($assetVersion('assets/js/projects.js')) ?>" defer></script>
+<?php if (!$isAi): ?><script src="<?= htmlspecialchars($assetVersion('assets/js/projects.js')) ?>" defer></script><?php endif; ?>
 <script src="<?= htmlspecialchars($assetVersion('assets/js/portfolio.js')) ?>" defer></script>
-<script src="<?= htmlspecialchars($assetVersion('assets/js/hero-cinema.js')) ?>" defer></script>
+<script src="<?= htmlspecialchars($assetVersion($isAi ? 'assets/js/ai.js' : 'assets/js/hero-cinema.js')) ?>" defer></script>
 </body>
 </html>
